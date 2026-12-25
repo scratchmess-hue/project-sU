@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Project - sU | Neuro-Cryptographic Verification Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: #060b14;
+    color: #e2e8f0;
+    padding: 28px 32px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid #1e293b; padding-bottom: 18px; margin-bottom: 22px;
+  }
+  h1 { font-size: 26px; letter-spacing: -0.02em; color: #f8fafc; }
+  .subtitle { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+  .badge-pass {
+    background: rgba(16,185,129,0.16); color: #34d399;
+    border: 1px solid rgba(16,185,129,0.45);
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-fail {
+    background: rgba(239,68,68,0.18); color: #f87171;
+    border: 1px solid rgba(239,68,68,0.5);
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
+  .kpi-val { font-size: 22px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #38bdf8; margin-top: 2px; }
+  .kpi-sub.ok { color: #34d399; }
+  .kpi-sub.purp { color: #a78bfa; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .card {
+    background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 18px;
+    margin-bottom: 18px;
+  }
+  .grid2 .card { margin-bottom: 0; }
+  .card h2 { font-size: 14.5px; color: #f1f5f9; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .card h2 span { font-size: 11px; color: #34d399; font-weight: 600; }
+  .card p.desc { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .checks {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px;
+  }
+  .check-box {
+    background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 11px 13px;
+    font-size: 11.5px; color: #cbd5e1;
+  }
+  .check-box strong { color: #34d399; display: block; margin-bottom: 3px; font-size: 11.5px; }
+  footer {
+    border-top: 1px solid #1e293b; padding-top: 12px; margin-top: 6px;
+    font-size: 11px; color: #64748b; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Project - sU &mdash; Verification Telemetry Dashboard</h1>
+      <div class="subtitle">
+        Post-Quantum DBS &middot; Exact LWE Linearly Homomorphic Motor Decoder &middot; DP-FL + RFC 3526 2048-bit Schnorr ZKP
+        &nbsp;|&nbsp; Python 3.14.11 (stdlib only) &nbsp;|&nbsp; 2026-12-25 11:21:12Z
+      </div>
+    </div>
+    <div class="badge-pass">ALL GUARANTEES VERIFIED</div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Pillar 1 &middot; Anti-Stuxnet DBS</div>
+      <div class="kpi-val">4/4 Blocked</div>
+      <div class="kpi-sub ok">Shannon k&le;1.85 &middot; FDA D&le;30 &middot; Audit chain OK</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Pillar 2 &middot; LWE Motor Decoder</div>
+      <div class="kpi-val">0.49 ms</div>
+      <div class="kpi-sub">Exact match (n=16, &lt;50 ms budget)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Pillar 3 &middot; DP-FL Convergence</div>
+      <div class="kpi-val">95.5% Acc</div>
+      <div class="kpi-sub ok">Cosine align: 0.997 (synthetic cohort)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">RDP Privacy &middot; 2048-bit ZKP</div>
+      <div class="kpi-val">&epsilon; = 7.04</div>
+      <div class="kpi-sub purp">&delta;=1e-5 &middot; Forgery &amp; replay rejected</div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>1. Biological Circuit Breaker (Shannon 1992 + FDA) <span>PASS</span></h2>
+      <p class="desc">Hardware-enforced checks run after SHA3-256 HMAC authentication, neutralizing compromised-key attacks.</p>
+      
+<svg viewBox="0 0 520 270" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="520" height="270" rx="10" fill="#0b1220"/>
+  <polygon points="58.0,226.0 290.1,226.0 290.1,109.9 58.0,26.0" fill="#10b981" fill-opacity="0.12"/>
+  <line x1="58.0" y1="26" x2="58.0" y2="226" stroke="#1e293b" stroke-width="1"/><text x="58.0" y="242" fill="#94a3b8" font-size="10" text-anchor="middle">0.0</text><line x1="136.6" y1="26" x2="136.6" y2="226" stroke="#1e293b" stroke-width="1"/><text x="136.6" y="242" fill="#94a3b8" font-size="10" text-anchor="middle">0.5</text><line x1="215.1" y1="26" x2="215.1" y2="226" stroke="#1e293b" stroke-width="1"/><text x="215.1" y="242" fill="#94a3b8" font-size="10" text-anchor="middle">1.0</text><line x1="293.7" y1="26" x2="293.7" y2="226" stroke="#1e293b" stroke-width="1"/><text x="293.7" y="242" fill="#94a3b8" font-size="10" text-anchor="middle">1.5</text><line x1="372.3" y1="26" x2="372.3" y2="226" stroke="#1e293b" stroke-width="1"/><text x="372.3" y="242" fill="#94a3b8" font-size="10" text-anchor="middle">2.0</text><line x1="450.9" y1="26" x2="450.9" y2="226" stroke="#1e293b" stroke-width="1"/><text x="450.9" y="242" fill="#94a3b8" font-size="10" text-anchor="middle">2.5</text><line x1="58" y1="220.1" x2="498" y2="220.1" stroke="#1e293b" stroke-width="1"/><text x="50" y="223.1" fill="#94a3b8" font-size="10" text-anchor="end">-1.5</text><line x1="58" y1="190.7" x2="498" y2="190.7" stroke="#1e293b" stroke-width="1"/><text x="50" y="193.7" fill="#94a3b8" font-size="10" text-anchor="end">-1.0</text><line x1="58" y1="161.3" x2="498" y2="161.3" stroke="#1e293b" stroke-width="1"/><text x="50" y="164.3" fill="#94a3b8" font-size="10" text-anchor="end">-0.5</text><line x1="58" y1="131.9" x2="498" y2="131.9" stroke="#1e293b" stroke-width="1"/><text x="50" y="134.9" fill="#94a3b8" font-size="10" text-anchor="end">0.0</text><line x1="58" y1="102.5" x2="498" y2="102.5" stroke="#1e293b" stroke-width="1"/><text x="50" y="105.5" fill="#94a3b8" font-size="10" text-anchor="end">0.5</text><line x1="58" y1="73.1" x2="498" y2="73.1" stroke="#1e293b" stroke-width="1"/><text x="50" y="76.1" fill="#94a3b8" font-size="10" text-anchor="end">1.0</text><line x1="58" y1="43.6" x2="498" y2="43.6" stroke="#1e293b" stroke-width="1"/><text x="50" y="46.6" fill="#94a3b8" font-size="10" text-anchor="end">1.5</text>
+  <line x1="290.1" y1="26" x2="290.1" y2="226" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="285.1" y="38" fill="#f59e0b" font-size="9.5" text-anchor="end">FDA D=30 µC/cm²</text>
+  <line x1="58.0" y1="28.9" x2="498.0" y2="193.6" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="65.9" y1="26.0" x2="498.0" y2="187.8" stroke="#f43f5e" stroke-width="2"/>
+  <text x="380.1" y="135.6" fill="#f43f5e" font-size="9.5" font-weight="600">Shannon k=1.85</text>
+  <text x="76.9" y="213.1" fill="#10b981" font-size="9.5" font-weight="600">SAFE TISSUE ZONE</text>
+  <circle cx="105.3" cy="186.0" r="5.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/><text x="115.3" y="178.0" fill="#10b981" font-size="9.5" font-weight="600" text-anchor="start">Therapeutic</text><circle cx="466.2" cy="51.0" r="5.5" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/><text x="456.2" y="55.0" fill="#ef4444" font-size="9.5" font-weight="600" text-anchor="end">Stuxnet High-Q</text><circle cx="105.3" cy="186.0" r="8.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2,2"/><text x="115.3" y="192.0" fill="#ef4444" font-size="9.5" font-weight="600" text-anchor="start">Seizure Freq</text><circle cx="105.3" cy="186.0" r="8.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2,2"/><text x="115.3" y="204.0" fill="#ef4444" font-size="9.5" font-weight="600" text-anchor="start">Monophasic DC</text><circle cx="300.6" cy="112.9" r="5.5" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/><text x="310.6" y="116.9" fill="#ef4444" font-size="9.5" font-weight="600" text-anchor="start">FDA D&gt;30</text>
+  <text x="278.0" y="260" fill="#cbd5e1" font-size="11" text-anchor="middle">log₁₀(Charge Density D, µC/cm²/phase)</text>
+  <text x="16" y="126.0" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 16 126.0)">log₁₀(Charge Q, µC/phase)</text>
+</svg>
+
+    </div>
+    <div class="card">
+      <h2>2. LWE Homomorphic Decoder Latency Scaling <span>PASS</span></h2>
+      <p class="desc">Real measured median &amp; p95 pure-Python runtime (CBD noise, role-separated untrusted cloud evaluator).</p>
+      
+<svg viewBox="0 0 520 270" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="520" height="270" rx="10" fill="#0b1220"/>
+  <line x1="58" y1="226.0" x2="498" y2="226.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="229.0" fill="#94a3b8" font-size="10" text-anchor="end">0</text><line x1="58" y1="189.6" x2="498" y2="189.6" stroke="#1e293b" stroke-width="1"/><text x="50" y="192.6" fill="#94a3b8" font-size="10" text-anchor="end">10</text><line x1="58" y1="153.3" x2="498" y2="153.3" stroke="#1e293b" stroke-width="1"/><text x="50" y="156.3" fill="#94a3b8" font-size="10" text-anchor="end">20</text><line x1="58" y1="116.9" x2="498" y2="116.9" stroke="#1e293b" stroke-width="1"/><text x="50" y="119.9" fill="#94a3b8" font-size="10" text-anchor="end">30</text><line x1="58" y1="80.5" x2="498" y2="80.5" stroke="#1e293b" stroke-width="1"/><text x="50" y="83.5" fill="#94a3b8" font-size="10" text-anchor="end">40</text><line x1="58" y1="44.2" x2="498" y2="44.2" stroke="#1e293b" stroke-width="1"/><text x="50" y="47.2" fill="#94a3b8" font-size="10" text-anchor="end">50</text><line x1="58" y1="44.2" x2="498" y2="44.2" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4"/><text x="64" y="38.2" fill="#f59e0b" font-size="9.5" font-weight="600">50 ms Real-Time Motor-Control Budget</text><rect x="83.5" y="224.3" width="37.0" height="1.7" rx="4" fill="#38bdf8" fill-opacity="0.88"/><line x1="102.0" y1="224.3" x2="102.0" y2="224.1" stroke="#e2e8f0" stroke-width="1.5"/><line x1="96.0" y1="224.1" x2="108.0" y2="224.1" stroke="#e2e8f0" stroke-width="1.5"/><text x="102.0" y="218.1" fill="#e2e8f0" font-size="9.5" text-anchor="middle">0.47ms</text><text x="102.0" y="242.0" fill="#cbd5e1" font-size="10.5" text-anchor="middle">n=16</text><rect x="171.5" y="222.9" width="37.0" height="3.1" rx="4" fill="#38bdf8" fill-opacity="0.88"/><line x1="190.0" y1="222.9" x2="190.0" y2="222.5" stroke="#e2e8f0" stroke-width="1.5"/><line x1="184.0" y1="222.5" x2="196.0" y2="222.5" stroke="#e2e8f0" stroke-width="1.5"/><text x="190.0" y="216.5" fill="#e2e8f0" font-size="9.5" text-anchor="middle">0.84ms</text><text x="190.0" y="242.0" fill="#cbd5e1" font-size="10.5" text-anchor="middle">n=32</text><rect x="259.5" y="220.1" width="37.0" height="5.9" rx="4" fill="#38bdf8" fill-opacity="0.88"/><line x1="278.0" y1="220.1" x2="278.0" y2="201.4" stroke="#e2e8f0" stroke-width="1.5"/><line x1="272.0" y1="201.4" x2="284.0" y2="201.4" stroke="#e2e8f0" stroke-width="1.5"/><text x="278.0" y="195.4" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.63ms</text><text x="278.0" y="242.0" fill="#cbd5e1" font-size="10.5" text-anchor="middle">n=64</text><rect x="347.5" y="214.5" width="37.0" height="11.5" rx="4" fill="#38bdf8" fill-opacity="0.88"/><line x1="366.0" y1="214.5" x2="366.0" y2="212.3" stroke="#e2e8f0" stroke-width="1.5"/><line x1="360.0" y1="212.3" x2="372.0" y2="212.3" stroke="#e2e8f0" stroke-width="1.5"/><text x="366.0" y="206.3" fill="#e2e8f0" font-size="9.5" text-anchor="middle">3.17ms</text><text x="366.0" y="242.0" fill="#cbd5e1" font-size="10.5" text-anchor="middle">n=128</text><rect x="435.5" y="202.6" width="37.0" height="23.4" rx="4" fill="#38bdf8" fill-opacity="0.88"/><line x1="454.0" y1="202.6" x2="454.0" y2="198.4" stroke="#e2e8f0" stroke-width="1.5"/><line x1="448.0" y1="198.4" x2="460.0" y2="198.4" stroke="#e2e8f0" stroke-width="1.5"/><text x="454.0" y="192.4" fill="#e2e8f0" font-size="9.5" text-anchor="middle">6.43ms</text><text x="454.0" y="242.0" fill="#cbd5e1" font-size="10.5" text-anchor="middle">n=256</text>
+  <text x="278.0" y="260" fill="#cbd5e1" font-size="11" text-anchor="middle">LWE Lattice Dimension (pure Python, 8 spike features, median bar + p95 cap)</text>
+  <text x="16" y="126.0" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 16 126.0)">End-to-End Latency (ms)</text>
+</svg>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. DP-Federated Learning &amp; RDP Privacy Budget (5 Hospitals, 2048-bit Schnorr ZKP) <span>PASS</span></h2>
+    <p class="desc">True per-sample L2 clipping (&Delta;<sub>2</sub> = 2C/n) with CSPRNG Box-Muller Gaussian noise and RFC 3526 Group 14 non-interactive Fiat-Shamir proofs.</p>
+    
+<svg viewBox="0 0 1072 278" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1072" height="278" rx="10" fill="#0b1220"/>
+  <line x1="58" y1="234.0" x2="1012" y2="234.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="237.0" fill="#94a3b8" font-size="10" text-anchor="end">0.00</text><text x="1020" y="237.0" fill="#a78bfa" font-size="10" text-anchor="start">0.0</text><line x1="58" y1="185.5" x2="1012" y2="185.5" stroke="#1e293b" stroke-width="1"/><text x="50" y="188.5" fill="#94a3b8" font-size="10" text-anchor="end">0.25</text><text x="1020" y="188.5" fill="#a78bfa" font-size="10" text-anchor="start">2.0</text><line x1="58" y1="137.0" x2="1012" y2="137.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="140.0" fill="#94a3b8" font-size="10" text-anchor="end">0.50</text><text x="1020" y="140.0" fill="#a78bfa" font-size="10" text-anchor="start">4.1</text><line x1="58" y1="88.5" x2="1012" y2="88.5" stroke="#1e293b" stroke-width="1"/><text x="50" y="91.5" fill="#94a3b8" font-size="10" text-anchor="end">0.75</text><text x="1020" y="91.5" fill="#a78bfa" font-size="10" text-anchor="start">6.1</text><line x1="58" y1="40.0" x2="1012" y2="40.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="43.0" fill="#94a3b8" font-size="10" text-anchor="end">1.00</text><text x="1020" y="43.0" fill="#a78bfa" font-size="10" text-anchor="start">8.1</text><text x="58.0" y="250" fill="#94a3b8" font-size="10" text-anchor="middle">R1</text><text x="194.3" y="250" fill="#94a3b8" font-size="10" text-anchor="middle">R3</text><text x="398.7" y="250" fill="#94a3b8" font-size="10" text-anchor="middle">R6</text><text x="603.1" y="250" fill="#94a3b8" font-size="10" text-anchor="middle">R9</text><text x="807.6" y="250" fill="#94a3b8" font-size="10" text-anchor="middle">R12</text><text x="1012.0" y="250" fill="#94a3b8" font-size="10" text-anchor="middle">R15</text>
+  <polyline points="58.0,46.4 126.1,44.1 194.3,41.4 262.4,40.5 330.6,41.4 398.7,40.3 466.9,40.6 535.0,40.4 603.1,40.3 671.3,40.2 739.4,40.2 807.6,41.1 875.7,40.6 943.9,40.9 1012.0,40.6" fill="none" stroke="#10b981" stroke-width="2.5"/>
+  <polyline points="58.0,60.4 126.1,56.5 194.3,50.7 262.4,46.8 330.6,51.6 398.7,43.9 466.9,43.9 535.0,46.8 603.1,46.8 671.3,44.8 739.4,44.8 807.6,51.6 875.7,45.8 943.9,49.7 1012.0,48.7" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <polyline points="58.0,194.3 126.1,177.0 194.3,162.7 262.4,152.0 330.6,141.4 398.7,130.8 466.9,120.1 535.0,111.9 603.1,105.2 671.3,98.6 739.4,91.9 807.6,85.3 875.7,78.6 943.9,72.0 1012.0,65.3" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <circle cx="70" cy="18" r="4" fill="#10b981"/><text x="80" y="22" fill="#cbd5e1" font-size="11">Cosine Similarity</text>
+  <circle cx="220" cy="18" r="4" fill="#38bdf8"/><text x="230" y="22" fill="#cbd5e1" font-size="11">Held-Out Test Accuracy</text>
+  <line x1="400" y1="18" x2="420" y2="18" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="4,3"/><text x="426" y="22" fill="#cbd5e1" font-size="11">Cumulative RDP ε (δ = 1e-5)</text>
+  <text x="535.0" y="268" fill="#cbd5e1" font-size="11" text-anchor="middle">Federated Training Round (5 Hospitals, Per-Sample L2 Clipping, 2048-bit RFC 3526 Schnorr ZKP)</text>
+  <text x="16" y="137.0" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 16 137.0)">Cosine / Accuracy</text>
+  <text x="1058" y="137.0" fill="#a78bfa" font-size="11" text-anchor="middle" transform="rotate(90 1058 137.0)">Privacy Budget ε</text>
+</svg>
+
+  </div>
+
+  <div class="card">
+    <h2>Adversarial &amp; Defensibility Checks</h2>
+    <div class="checks">
+      <div class="check-box">
+        <strong>DBS Replay / Stolen-Key / SDR</strong>
+        Epoch replay rejected without desync &middot; Lethal k=3.97 pulse blocked &middot; Safe-mode latch active after 3 trips &middot; Remote SDR denied; ECG-matched NFC granted.
+      </div>
+      <div class="check-box">
+        <strong>LWE Noise Budget &amp; Isolation</strong>
+        Observed noise 1/2047 (5.30 bits worst-case headroom) &middot; IND-CPA randomized &middot; Cloud has zero secret-key fields.
+      </div>
+      <div class="check-box">
+        <strong>2048-bit ZKP &amp; DP Sensitivity</strong>
+        RFC 3526 Group 14 prime verified &middot; Forged gradient &amp; cross-round replay rejected &middot; Per-sample empirical &Delta;L2 &le; 0.02500 (obs: 0.01300).
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Honest Scope: Research/reference prototype. LWE n=16 demo vs. production RLWE n&ge;1024; Schnorr proves provenance, not MRI training integrity; synthetic data only.</span>
+    <span>Project - sU v1.0.0 &middot; Zero-Dependency Stdlib</span>
+  </footer>
+</div>
+</body>
+</html>

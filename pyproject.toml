@@ -1,0 +1,15 @@
+[project]
+name = "project-su"
+version = "1.0.0"
+description = "Project - sU: Unified post-quantum, privacy-preserving neuro-cryptographic stack (zero-dependency Python stdlib)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

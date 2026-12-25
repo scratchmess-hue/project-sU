@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "project": "Project - sU",
+    "version": "1.0.0",
+    "python_version": "3.14.11",
+    "platform": "Android-16-aarch64-64bit-ELF",
+    "timestamp_utc": "2026-12-25 11:21:12Z"
+  },
+  "all_passed": true,
+  "pillar1_dbs": {
+    "blocked_attack_count": 4,
+    "total_attack_count": 4,
+    "lethal_shannon_k": 3.973,
+    "audit_entries": 13,
+    "audit_chain_valid": true,
+    "safe_mode_latched_on_3_trips": true,
+    "remote_sdr_blocked": true,
+    "mismatched_ecg_blocked": true,
+    "er_break_glass_granted": true,
+    "waveforms": [
+      {
+        "label": "Therapeutic",
+        "allowed": true,
+        "shannon_k": -0.62,
+        "charge_uc": 0.12,
+        "charge_density_uc_cm2": 2.0,
+        "rules": []
+      },
+      {
+        "label": "Stuxnet High-Q",
+        "allowed": false,
+        "shannon_k": 3.973,
+        "charge_uc": 23.75,
+        "charge_density_uc_cm2": 395.833,
+        "rules": [
+          "duty_cycle",
+          "charge_density_fda",
+          "shannon_limit"
+        ]
+      },
+      {
+        "label": "Seizure Freq",
+        "allowed": false,
+        "shannon_k": -0.62,
+        "charge_uc": 0.12,
+        "charge_density_uc_cm2": 2.0,
+        "rules": [
+          "seizure_frequency"
+        ]
+      },
+      {
+        "label": "Monophasic DC",
+        "allowed": false,
+        "shannon_k": -0.62,
+        "charge_uc": 0.12,
+        "charge_density_uc_cm2": 2.0,
+        "rules": [
+          "monophasic_dc"
+        ]
+      },
+      {
+        "label": "FDA D>30",
+        "allowed": false,
+        "shannon_k": 1.866,
+        "charge_uc": 2.1,
+        "charge_density_uc_cm2": 35.0,
+        "rules": [
+          "charge_density_fda",
+          "shannon_limit"
+        ]
+      }
+    ]
+  },
+  "pillar2_lwe": {
+    "reference_run": {
+      "dim": 16,
+      "q": 16777216,
+      "delta": 4096,
+      "eta": 2,
+      "expected_cmd": 99,
+      "decoded_cmd": 99,
+      "total_latency_ms": 0.493,
+      "observed_noise": 1,
+      "max_error_budget": 2047,
+      "noise_margin_bits": 5.3,
+      "ind_cpa_randomized": true,
+      "cloud_isolated_no_sk": true
+    },
+    "benchmarks": [
+      {
+        "dim": 16,
+        "trials": 12,
+        "encrypt_median_ms": 0.43,
+        "cloud_eval_median_ms": 0.031,
+        "decrypt_median_ms": 0.005,
+        "total_median_ms": 0.467,
+        "total_p95_ms": 0.529,
+        "total_max_ms": 0.529,
+        "max_observed_noise": 19,
+        "noise_budget": 2047,
+        "under_50ms": true
+      },
+      {
+        "dim": 32,
+        "trials": 12,
+        "encrypt_median_ms": 0.777,
+        "cloud_eval_median_ms": 0.055,
+        "decrypt_median_ms": 0.008,
+        "total_median_ms": 0.841,
+        "total_p95_ms": 0.952,
+        "total_max_ms": 0.952,
+        "max_observed_noise": 20,
+        "noise_budget": 2047,
+        "under_50ms": true
+      },
+      {
+        "dim": 64,
+        "trials": 12,
+        "encrypt_median_ms": 1.511,
+        "cloud_eval_median_ms": 0.107,
+        "decrypt_median_ms": 0.015,
+        "total_median_ms": 1.63,
+        "total_p95_ms": 6.76,
+        "total_max_ms": 6.76,
+        "max_observed_noise": 15,
+        "noise_budget": 2047,
+        "under_50ms": true
+      },
+      {
+        "dim": 128,
+        "trials": 12,
+        "encrypt_median_ms": 2.939,
+        "cloud_eval_median_ms": 0.2,
+        "decrypt_median_ms": 0.024,
+        "total_median_ms": 3.166,
+        "total_p95_ms": 3.768,
+        "total_max_ms": 3.768,
+        "max_observed_noise": 24,
+        "noise_budget": 2047,
+        "under_50ms": true
+      },
+      {
+        "dim": 256,
+        "trials": 12,
+        "encrypt_median_ms": 5.963,
+        "cloud_eval_median_ms": 0.401,
+        "decrypt_median_ms": 0.048,
+        "total_median_ms": 6.428,
+        "total_p95_ms": 7.578,
+        "total_max_ms": 7.578,
+        "max_observed_noise": 22,
+        "noise_budget": 2047,
+        "under_50ms": true
+      }
+    ]
+  },
+  "pillar3_connectome": {
+    "group": "RFC 3526 Group 14 (2048-bit MODP safe prime)",
+    "hospitals": 5,
+    "patients_per_hospital": 80,
+    "clip_norm": 1.0,
+    "noise_multiplier": 3.0,
+    "delta": 1e-05,
+    "sensitivity_bound": 0.025,
+    "empirical_max_delta_l2": 0.013005,
+    "rejected_events": [
+      "round 2: invalid ZKP for NeuroCenter-0",
+      "round 3: invalid ZKP for NeuroCenter-4"
+    ],
+    "final_cosine_similarity": 0.9967,
+    "final_test_accuracy": 0.955,
+    "final_epsilon": 7.0449,
+    "rounds": [
+      {
+        "round_id": 1,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.967,
+        "test_accuracy": 0.895,
+        "cumulative_epsilon": 1.6564,
+        "best_alpha": 16.0
+      },
+      {
+        "round_id": 2,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9788,
+        "test_accuracy": 0.915,
+        "cumulative_epsilon": 2.38,
+        "best_alpha": 12.0
+      },
+      {
+        "round_id": 3,
+        "accepted": 5,
+        "rejected": 1,
+        "cosine_similarity": 0.9929,
+        "test_accuracy": 0.945,
+        "cumulative_epsilon": 2.978,
+        "best_alpha": 8.0
+      },
+      {
+        "round_id": 4,
+        "accepted": 5,
+        "rejected": 1,
+        "cosine_similarity": 0.9972,
+        "test_accuracy": 0.965,
+        "cumulative_epsilon": 3.4225,
+        "best_alpha": 8.0
+      },
+      {
+        "round_id": 5,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9926,
+        "test_accuracy": 0.94,
+        "cumulative_epsilon": 3.8669,
+        "best_alpha": 8.0
+      },
+      {
+        "round_id": 6,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9986,
+        "test_accuracy": 0.98,
+        "cumulative_epsilon": 4.3114,
+        "best_alpha": 8.0
+      },
+      {
+        "round_id": 7,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9967,
+        "test_accuracy": 0.98,
+        "cumulative_epsilon": 4.7558,
+        "best_alpha": 8.0
+      },
+      {
+        "round_id": 8,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9977,
+        "test_accuracy": 0.965,
+        "cumulative_epsilon": 5.1005,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 9,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9982,
+        "test_accuracy": 0.965,
+        "cumulative_epsilon": 5.3782,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 10,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.999,
+        "test_accuracy": 0.975,
+        "cumulative_epsilon": 5.656,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 11,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9988,
+        "test_accuracy": 0.975,
+        "cumulative_epsilon": 5.9338,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 12,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9945,
+        "test_accuracy": 0.94,
+        "cumulative_epsilon": 6.2116,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 13,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9968,
+        "test_accuracy": 0.97,
+        "cumulative_epsilon": 6.4893,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 14,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9952,
+        "test_accuracy": 0.95,
+        "cumulative_epsilon": 6.7671,
+        "best_alpha": 5.0
+      },
+      {
+        "round_id": 15,
+        "accepted": 5,
+        "rejected": 0,
+        "cosine_similarity": 0.9967,
+        "test_accuracy": 0.955,
+        "cumulative_epsilon": 7.0449,
+        "best_alpha": 5.0
+      }
+    ]
+  }
+}
